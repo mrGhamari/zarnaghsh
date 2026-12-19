@@ -27,6 +27,10 @@ export const site = {
   googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? '',
 } as const;
 
+export const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+  'سلام، برای سفارش طلاکوب از سایت زرنقش پیام می‌دهم.'
+)}`;
+
 export const asset = (path: string) => `${basePath}${path}`;
 
 export const absoluteUrl = (path = '/') => `${site.url}${path}`;

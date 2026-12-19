@@ -1,19 +1,19 @@
-import { site } from '@/lib/site';
+import { asset, site } from '@/lib/site';
 import { Seal } from './seal';
 import { ThemeToggle } from './theme-toggle';
 
 const navItems = [
-  { href: '#services', label: 'خدمات' },
-  { href: '#works', label: 'نمونه‌کار' },
-  { href: '#faq', label: 'سوالات' },
-  { href: '#contact', label: 'تماس' },
+  { href: `${asset('/')}#services`, label: 'خدمات' },
+  { href: `${asset('/')}#works`, label: 'نمونه‌کار' },
+  { href: `${asset('/')}#faq`, label: 'سوالات' },
+  { href: `${asset('/')}#contact`, label: 'تماس' },
 ];
 
 export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-bg/80 backdrop-blur-lg">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 sm:gap-6 sm:px-8">
-        <a href="#top" className="flex items-center gap-2.5" aria-label={`طلاکوب ${site.name} — صفحه اصلی`}>
+        <a href={asset('/')} className="flex items-center gap-2.5" aria-label={`طلاکوب ${site.name} — صفحه اصلی`}>
           <Seal className="size-9" compact title="" aria-hidden="true" />
           <span className="text-lg font-black text-brand">{site.name}</span>
         </a>

@@ -2,13 +2,13 @@ import { Header } from '@/components/header';
 import { ArrowIcon, InstagramIcon, MailIcon, PhoneIcon, TelegramIcon, WhatsAppIcon } from '@/components/icons';
 import { JsonLd } from '@/components/json-ld';
 import { BoxArt, WorkArt } from '@/components/package-art';
-import { Seal } from '@/components/seal';
+import { ContactBar } from '@/components/contact-bar';
+import { SiteFooter } from '@/components/site-footer';
 import { faqs, foils, services, steps, works } from '@/lib/content';
-import { site } from '@/lib/site';
+import { guideBySlug } from '@/lib/guides';
+import { asset, site, whatsappHref } from '@/lib/site';
 
 const fa = (n: number) => new Intl.NumberFormat('fa-IR', { minimumIntegerDigits: 2, useGrouping: false }).format(n);
-const jalaliYear = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric' }).format(new Date());
-const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('سلام، برای سفارش طلاکوب از سایت زرنقش پیام می‌دهم.')}`;
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 type Social = { icon: typeof MailIcon; label: string; href: string; handle: string };
@@ -93,7 +93,15 @@ export default function Home() {
               <li key={s.id} className="flex gap-4 border-b border-line py-6">
                 <span className="pt-0.5 text-sm tabular-nums text-accent/70">{fa(i + 1)}</span>
                 <div>
-                  <h3 className="font-bold text-fg">{s.title}</h3>
+                  <h3 className="font-bold text-fg">
+                    {s.guide ? (
+                      <a href={asset(`/${s.guide}/`)} className="underline-offset-8 hover:text-accent hover:underline">
+                        {s.title}
+                      </a>
+                    ) : (
+                      s.title
+                    )}
+                  </h3>
                   <p className="mt-1.5 text-sm leading-7 text-fg/55">{s.description}</p>
                 </div>
               </li>
@@ -159,6 +167,14 @@ export default function Home() {
               </details>
             ))}
           </div>
+          <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <span className="text-fg/45">بیشتر بخوانید:</span>
+            {['gheymat-talakoob', 'talakoob-chist', 'talakoob-garm-va-sard'].map((slug) => (
+              <a key={slug} href={asset(`/${slug}/`)} className="text-accent underline-offset-8 hover:underline">
+                {guideBySlug(slug)?.label}
+              </a>
+            ))}
+          </p>
         </Section>
 
         {/* CONTACT */}
@@ -213,36 +229,8 @@ export default function Home() {
         </Section>
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-10 text-sm text-fg/45 sm:flex-row sm:px-8">
-          <div className="flex items-center gap-3">
-            <Seal className="size-8" compact title="" aria-hidden="true" />
-            <span>
-              © {jalaliYear} طلاکوب {site.name}
-            </span>
-          </div>
-          <span>{site.address}</span>
-        </div>
-      </footer>
-
-      {/* mobile quick-contact bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-line bg-bg/90 p-3 backdrop-blur-xl sm:hidden">
-        <a
-          href={`tel:${site.phone}`}
-          className="foil-bg flex items-center justify-center gap-2 rounded-full py-3 font-bold text-ink-950"
-        >
-          <PhoneIcon className="size-5" />
-          تماس
-        </a>
-        <a
-          href={whatsappHref}
-          {...external}
-          className="flex items-center justify-center gap-2 rounded-full border border-accent/25 py-3 font-semibold text-strong"
-        >
-          <WhatsAppIcon className="size-5" />
-          واتساپ
-        </a>
-      </div>
+      <SiteFooter />
+      <ContactBar />
     </>
   );
 }

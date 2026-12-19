@@ -2,16 +2,20 @@ export type Service = {
   id: string;
   title: string;
   description: string;
+  /** Slug of the standalone page for this service, if there is one. */
+  guide?: string;
 };
 
 export const services: Service[] = [
   {
     id: 'carton',
+    guide: 'talakoob-carton',
     title: 'طلاکوب روی کارتن',
     description: 'لوگو، بج و نوشته روی کارتن سه‌لایه، پنج‌لایه و صادراتی.',
   },
   {
     id: 'box',
+    guide: 'talakoob-jabeh',
     title: 'طلاکوب جعبه',
     description: 'جعبه شیرینی، شکلات، زعفران، عطر و جواهر؛ روی مقوا، کرافت و هاردباکس.',
   },
@@ -42,6 +46,7 @@ export const services: Service[] = [
   },
   {
     id: 'plate',
+    guide: 'cliche-talakoob',
     title: 'ساخت کلیشه طلاکوب',
     description: 'آماده‌سازی فایل و ساخت کلیشه فلزی دقیق؛ بایگانی برای سفارش بعدی.',
   },
