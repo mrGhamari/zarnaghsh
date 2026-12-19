@@ -18,16 +18,9 @@
   --color-gold-600: #9d7019;
   --color-gold-700: #765214;
 
-  --color-kraft-100: #f4e9d8;
-  --color-kraft-200: #e9d6b6;
-  --color-kraft-300: #d8b98a;
-  --color-kraft-400: #c49a63;
-  --color-kraft-500: #a97c46;
 
   --animate-shimmer: shimmer 5s ease-in-out infinite;
-  --animate-float: float 7s ease-in-out infinite;
   --animate-sweep: sweep 4.5s ease-in-out infinite;
-  --animate-marquee: marquee 40s linear infinite;
 
   @keyframes shimmer {
     0%,
@@ -36,23 +29,6 @@
     }
     50% {
       background-position: 100% 50%;
-    }
-  }
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-12px);
-    }
-  }
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(50%);
     }
   }
   @keyframes sweep {
@@ -121,19 +97,9 @@
       #e8c25a 100%
     );
     background-size: 200% 100%;
-    animation: var(--animate-shimmer);
   }
 
-  .gold-border {
-    border: 1px solid transparent;
-    background:
-      linear-gradient(var(--color-ink-900), var(--color-ink-900)) padding-box,
-      linear-gradient(140deg, rgba(232, 194, 90, 0.55), rgba(232, 194, 90, 0.05) 45%, rgba(232, 194, 90, 0.4)) border-box;
-  }
 
-  .grain {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-  }
 
   .foil-gold {
     background: linear-gradient(135deg, #8a6417, #f6d77a 35%, #fff4cc 50%, #d4a334 65%, #8a6417);
@@ -152,12 +118,6 @@
   }
   .foil-holo {
     background: linear-gradient(135deg, #b7f0ff, #e2b8ff 25%, #fff1b3 50%, #b4ffd8 75%, #ffc2e2);
-  }
-  .foil-black {
-    background: linear-gradient(135deg, #050505, #3b3b3b 45%, #6a6a6a 50%, #222 60%, #050505);
-  }
-  .foil-red {
-    background: linear-gradient(135deg, #5c0b10, #d33a43 40%, #ff8a8f 50%, #a8141d 65%, #5c0b10);
   }
 }
 
