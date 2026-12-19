@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Vazirmatn } from 'next/font/google';
+import { THEME_KEY } from '@/lib/theme';
 import { keywords } from '@/lib/content';
 import { absoluteUrl, asset, site } from '@/lib/site';
 import './globals.css';
@@ -52,16 +53,25 @@ export const metadata: Metadata = {
   ...(site.googleSiteVerification ? { verification: { google: site.googleSiteVerification } } : {}),
 };
 
+// Runs before first paint so the saved (or system) theme never flashes the wrong colors.
+const themeScript = `try{var t=localStorage.getItem('${THEME_KEY}');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){}`;
+
 export const viewport: Viewport = {
-  themeColor: '#0b0906',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#faf6ee' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0906' },
+  ],
+  colorScheme: 'dark light',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fa-IR" dir="rtl" className={vazirmatn.variable}>
+    <html lang="fa-IR" dir="rtl" className={vazirmatn.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="font-sans antialiased">{children}</body>
     </html>
   );
