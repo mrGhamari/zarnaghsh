@@ -10,16 +10,16 @@ export const site = {
   basePath,
   locale: 'fa_IR',
 
-  // TODO: replace with the real contact details before promoting the site.
-  phone: '+989120000000',
-  phoneDisplay: '۰۹۱۲ ۰۰۰ ۰۰۰۰',
-  whatsapp: '989120000000',
-  telegram: 'zarnaghsh',
-  instagram: 'zarnaghsh',
-  email: 'info@zarnaghsh.ir',
+  phone: '+989122895475',
+  phoneDisplay: '۰۹۱۲ ۲۸۹ ۵۴۷۵',
+  whatsapp: '989122895475',
+  // Leave empty to hide the link from the page and the structured data.
+  telegram: '',
+  instagram: '',
+  email: '',
   city: 'تهران',
   region: 'تهران',
-  address: 'تهران، ایران',
+  address: 'تهران، بازار',
   openingHours: 'شنبه تا پنجشنبه، ۹ صبح تا ۷ عصر',
   openingHoursSchema: ['Sa-Th 09:00-19:00'],
 

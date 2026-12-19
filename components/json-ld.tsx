@@ -3,6 +3,10 @@ import { absoluteUrl, site } from '@/lib/site';
 
 export function JsonLd() {
   const businessId = absoluteUrl('/#business');
+  const sameAs = [
+    site.instagram && `https://instagram.com/${site.instagram}`,
+    site.telegram && `https://t.me/${site.telegram}`,
+  ].filter(Boolean);
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -16,7 +20,7 @@ export function JsonLd() {
         logo: absoluteUrl('/icon-512.png'),
         image: absoluteUrl('/og.png'),
         telephone: site.phone,
-        email: site.email,
+        ...(site.email ? { email: site.email } : {}),
         priceRange: '$$',
         address: {
           '@type': 'PostalAddress',
@@ -27,7 +31,7 @@ export function JsonLd() {
         },
         areaServed: { '@type': 'Country', name: 'Iran' },
         openingHours: site.openingHoursSchema,
-        sameAs: [`https://instagram.com/${site.instagram}`, `https://t.me/${site.telegram}`],
+        ...(sameAs.length ? { sameAs } : {}),
         knowsAbout: ['طلاکوب', 'Hot Foil Stamping', 'فویل طلایی', 'کلیشه طلاکوب', 'طلاکوب برجسته', 'بسته‌بندی'],
         hasOfferCatalog: {
           '@type': 'OfferCatalog',

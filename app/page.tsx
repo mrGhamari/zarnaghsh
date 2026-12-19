@@ -22,6 +22,22 @@ const fa = (n: number) => new Intl.NumberFormat('fa-IR', { useGrouping: false })
 const jalaliYear = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric' }).format(new Date());
 const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('سلام، برای سفارش طلاکوب از سایت زرنقش پیام می‌دهم.')}`;
 
+type ContactItem = { icon: typeof PinIcon; label: string; value: string; href?: string };
+
+const contactItems: ContactItem[] = [
+  { icon: PinIcon, label: 'آدرس', value: site.address },
+  { icon: ClockIcon, label: 'ساعت کاری', value: site.openingHours },
+  { icon: PhoneIcon, label: 'تلفن', value: site.phoneDisplay, href: `tel:${site.phone}` },
+  { icon: WhatsAppIcon, label: 'واتساپ', value: site.phoneDisplay, href: whatsappHref },
+  ...(site.telegram
+    ? [{ icon: TelegramIcon, label: 'تلگرام', value: `@${site.telegram}`, href: `https://t.me/${site.telegram}` }]
+    : []),
+  ...(site.instagram
+    ? [{ icon: InstagramIcon, label: 'اینستاگرام', value: `@${site.instagram}`, href: `https://instagram.com/${site.instagram}` }]
+    : []),
+  ...(site.email ? [{ icon: MailIcon, label: 'ایمیل', value: site.email, href: `mailto:${site.email}` }] : []),
+];
+
 function SectionHeading({ eyebrow, title, children }: { eyebrow: string; title: string; children?: React.ReactNode }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
@@ -373,19 +389,7 @@ export default function Home() {
                 </div>
 
                 <address className="grid gap-4 not-italic sm:grid-cols-2">
-                  {[
-                    { icon: PinIcon, label: 'آدرس', value: site.address },
-                    { icon: ClockIcon, label: 'ساعت کاری', value: site.openingHours },
-                    { icon: TelegramIcon, label: 'تلگرام', value: `@${site.telegram}`, href: `https://t.me/${site.telegram}` },
-                    {
-                      icon: InstagramIcon,
-                      label: 'اینستاگرام',
-                      value: `@${site.instagram}`,
-                      href: `https://instagram.com/${site.instagram}`,
-                    },
-                    { icon: MailIcon, label: 'ایمیل', value: site.email, href: `mailto:${site.email}` },
-                    { icon: PhoneIcon, label: 'تلفن', value: site.phoneDisplay, href: `tel:${site.phone}` },
-                  ].map(({ icon: Icon, label, value, href }) => {
+                  {contactItems.map(({ icon: Icon, label, value, href }) => {
                     const body = (
                       <>
                         <Icon className="size-5 shrink-0 text-gold-300" />
