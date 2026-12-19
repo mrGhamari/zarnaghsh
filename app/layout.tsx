@@ -53,8 +53,9 @@ export const metadata: Metadata = {
   ...(site.googleSiteVerification ? { verification: { google: site.googleSiteVerification } } : {}),
 };
 
-// Runs before first paint so the saved (or system) theme never flashes the wrong colors.
-const themeScript = `try{var t=localStorage.getItem('${THEME_KEY}');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){}`;
+// Runs before first paint so the saved (or system) theme never flashes the wrong colors,
+// and handles the header toggle (the site ships no other JavaScript).
+const themeScript = `(function(){var k='${THEME_KEY}',d=document.documentElement;try{var t=localStorage.getItem(k);if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.dataset.theme=t}catch(e){d.dataset.theme='dark'}document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('[data-theme-toggle]'))return;var n=d.dataset.theme==='light'?'dark':'light';d.dataset.theme=n;try{localStorage.setItem(k,n)}catch(e){}})})()`;
 
 export const viewport: Viewport = {
   themeColor: [
