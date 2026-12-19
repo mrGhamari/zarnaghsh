@@ -6,7 +6,7 @@ export const site = {
   name: 'زرنقش',
   nameEn: 'Zarnaghsh',
   tagline: 'چاپ طلاکوب روی کارتن، جعبه و بسته‌بندی',
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mrghamari.github.io/zarnaghsh').replace(/\/$/, ''),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://zarnaghsh.shop').replace(/\/$/, ''),
   basePath,
   locale: 'fa_IR',
 

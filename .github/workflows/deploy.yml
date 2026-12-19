@@ -19,8 +19,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      # Set the CUSTOM_DOMAIN repository variable (e.g. zarnaghsh.ir) once a domain is connected.
-      CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+      # Custom domain for GitHub Pages; a CUSTOM_DOMAIN repository variable overrides it.
+      CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN || 'zarnaghsh.shop' }}
     steps:
       - uses: actions/checkout@v4
 

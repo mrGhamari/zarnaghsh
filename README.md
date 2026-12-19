@@ -31,5 +31,5 @@ npm run build      # خروجی استاتیک در out/
 
 1. در مخزن: **Settings → Pages → Build and deployment → Source: Deploy from a branch** و شاخه‌ی **gh-pages** با پوشه‌ی **/ (root)**
 2. هر push روی `main` سایت را می‌سازد و خروجی را روی شاخه‌ی `gh-pages` منتشر می‌کند (`.github/workflows/deploy.yml`).
-3. (اختیاری) دامنه‌ی اختصاصی: در **Settings → Secrets and variables → Actions → Variables** متغیر `CUSTOM_DOMAIN` (مثلاً `zarnaghsh.ir`) را بسازید و همان دامنه را در Settings → Pages وارد کنید.
+3. دامنه‌ی اختصاصی **zarnaghsh.shop** است (پیش‌فرض در `.github/workflows/deploy.yml`؛ متغیر مخزن `CUSTOM_DOMAIN` آن را عوض می‌کند). فایل `CNAME` هنگام انتشار ساخته می‌شود. رکوردهای DNS: چهار رکورد A برای `@` به `185.199.108.153`، `185.199.109.153`، `185.199.110.153`، `185.199.111.153` و یک CNAME برای `www` به `mrghamari.github.io`.
 4. (اختیاری) کد تأیید Google Search Console را در همان بخش Variables با نام `GOOGLE_SITE_VERIFICATION` بگذارید.
