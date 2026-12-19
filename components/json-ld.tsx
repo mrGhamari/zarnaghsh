@@ -15,7 +15,7 @@ export function JsonLd() {
         '@id': businessId,
         name: `طلاکوب ${site.name}`,
         alternateName: [site.name, site.nameEn, `${site.nameEn} Gold Foil Stamping`],
-        description: `خدمات طلاکوب روی کارتن، جعبه، لیبل، کارت ویزیت و ساک دستی در ${site.city}`,
+        description: `خدمات طلاکوب روی کارتن، جعبه و کارت ویزیت در ${site.city}`,
         url: absoluteUrl('/'),
         logo: absoluteUrl('/icon-512.png'),
         image: absoluteUrl('/og.png'),

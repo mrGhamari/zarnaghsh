@@ -58,7 +58,7 @@ export default function Home() {
                 </span>
               </h1>
               <p className="mt-6 max-w-lg text-base leading-8 text-fg/60 sm:text-lg sm:leading-9">
-                لوگو و بج طلایی برندتان را روی کارتن، جعبه، لیبل و ساک دستی ماندگار کنید؛ از ساخت کلیشه تا تحویل در{' '}
+                لوگو و بج طلایی برندتان را روی کارتن، جعبه و کارت ویزیت ماندگار کنید؛ از ساخت کلیشه تا تحویل در{' '}
                 {site.city} و ارسال به سراسر ایران.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
