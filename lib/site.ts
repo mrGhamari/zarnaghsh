@@ -23,7 +23,7 @@ export const site = {
   address: 'تهران، اتوبان بعثت، خیابان بروجردی، کارگاه زرنقش',
   geo: { latitude: 35.647675, longitude: 51.437079 },
   // Per-piece price of foil stamping, for the structured data. The price page states the same range in lib/guides.ts.
-  priceRange: 'هر عدد ۳٬۰۰۰ تا ۱۰٬۰۰۰ تومان',
+  priceRange: 'هر عدد ۱۵٬۰۰۰ تا ۳۰٬۰۰۰ تومان',
   openingHours: 'شنبه تا پنجشنبه، ۹ صبح تا ۷ عصر',
   openingHoursSchema: ['Sa-Th 09:00-19:00'],
 
