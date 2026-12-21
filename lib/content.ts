@@ -21,6 +21,7 @@ export const services: Service[] = [
   },
   {
     id: 'seal',
+    guide: 'badge-talaei',
     title: 'بج طلایی برند',
     description: 'مهر طلایی اختصاصی با نام برند شما؛ نشانه‌ی اصالت محصول.',
   },
@@ -32,6 +33,7 @@ export const services: Service[] = [
   },
   {
     id: 'emboss',
+    guide: 'talakoob-barjasteh',
     title: 'طلاکوب برجسته (امبوس)',
     description: 'برجسته‌کاری و طلاکوب همزمان برای جلوه‌ی لمسی و سه‌بعدی.',
   },
