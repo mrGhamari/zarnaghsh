@@ -6,7 +6,7 @@ import { ContactBar } from '@/components/contact-bar';
 import { SiteFooter } from '@/components/site-footer';
 import { faqs, foils, services, steps, works } from '@/lib/content';
 import { guideBySlug } from '@/lib/guides';
-import { asset, site, whatsappHref } from '@/lib/site';
+import { asset, mapHref, site, whatsappHref } from '@/lib/site';
 
 const fa = (n: number) => new Intl.NumberFormat('fa-IR', { minimumIntegerDigits: 2, useGrouping: false }).format(n);
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
@@ -193,6 +193,14 @@ export default function Home() {
             <div>
               <p className="text-sm text-fg/45">آدرس</p>
               <p className="mt-1.5 text-fg">{site.address}</p>
+              <a
+                href={mapHref}
+                {...external}
+                className="mt-2 inline-flex items-center gap-1.5 text-sm text-fg/70 hover:text-accent"
+              >
+                مسیریابی در نقشه
+                <ArrowIcon className="size-4" />
+              </a>
             </div>
             <div>
               <p className="text-sm text-fg/45">ساعت کاری</p>

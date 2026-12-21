@@ -2,11 +2,13 @@ import { asset, site } from '@/lib/site';
 import { Seal } from './seal';
 import { ThemeToggle } from './theme-toggle';
 
+// Items with `mobile` stay visible on small screens; the rest show from the sm breakpoint.
 const navItems = [
   { href: `${asset('/')}#services`, label: 'خدمات' },
+  { href: asset('/gheymat-talakoob/'), label: 'قیمت', mobile: true },
   { href: `${asset('/')}#works`, label: 'نمونه‌کار' },
   { href: `${asset('/')}#faq`, label: 'سوالات' },
-  { href: `${asset('/')}#contact`, label: 'تماس' },
+  { href: `${asset('/')}#contact`, label: 'تماس', mobile: true },
 ];
 
 export function Header() {
@@ -20,8 +22,8 @@ export function Header() {
 
         <nav aria-label="منوی اصلی" className="ms-auto">
           <ul className="flex items-center gap-5 text-sm text-fg/70 sm:gap-8">
-            {navItems.map((item, i) => (
-              <li key={item.href} className={i < 3 ? 'hidden sm:block' : undefined}>
+            {navItems.map((item) => (
+              <li key={item.href} className={item.mobile ? undefined : 'hidden sm:block'}>
                 <a href={item.href} className="transition hover:text-brand">
                   {item.label}
                 </a>

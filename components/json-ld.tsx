@@ -1,5 +1,5 @@
 import { faqs, services } from '@/lib/content';
-import { absoluteUrl, site } from '@/lib/site';
+import { absoluteUrl, mapHref, site } from '@/lib/site';
 
 export function JsonLd() {
   const businessId = absoluteUrl('/#business');
@@ -21,14 +21,16 @@ export function JsonLd() {
         image: absoluteUrl('/og.png'),
         telephone: site.phone,
         ...(site.email ? { email: site.email } : {}),
-        priceRange: '$$',
+        priceRange: site.priceRange,
         address: {
           '@type': 'PostalAddress',
-          streetAddress: site.address,
+          streetAddress: site.streetAddress,
           addressLocality: site.city,
           addressRegion: site.region,
           addressCountry: 'IR',
         },
+        geo: { '@type': 'GeoCoordinates', latitude: site.geo.latitude, longitude: site.geo.longitude },
+        hasMap: mapHref,
         areaServed: { '@type': 'Country', name: 'Iran' },
         openingHours: site.openingHoursSchema,
         ...(sameAs.length ? { sameAs } : {}),

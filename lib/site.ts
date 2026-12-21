@@ -19,7 +19,11 @@ export const site = {
   email: '',
   city: 'تهران',
   region: 'تهران',
-  address: 'تهران، بازار',
+  streetAddress: 'اتوبان بعثت، خیابان بروجردی، کارگاه زرنقش',
+  address: 'تهران، اتوبان بعثت، خیابان بروجردی، کارگاه زرنقش',
+  geo: { latitude: 35.647675, longitude: 51.437079 },
+  // Per-piece price of foil stamping, for the structured data. The price page states the same range in lib/guides.ts.
+  priceRange: 'هر عدد ۳٬۰۰۰ تا ۱۰٬۰۰۰ تومان',
   openingHours: 'شنبه تا پنجشنبه، ۹ صبح تا ۷ عصر',
   openingHoursSchema: ['Sa-Th 09:00-19:00'],
 
@@ -30,6 +34,8 @@ export const site = {
 export const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
   'سلام، برای سفارش طلاکوب از سایت زرنقش پیام می‌دهم.'
 )}`;
+
+export const mapHref = `https://www.google.com/maps/search/?api=1&query=${site.geo.latitude},${site.geo.longitude}`;
 
 export const asset = (path: string) => `${basePath}${path}`;
 
