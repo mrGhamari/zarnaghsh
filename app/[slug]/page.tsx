@@ -152,13 +152,16 @@ export default async function GuidePage({ params }: Props) {
               طرح، ابعاد و تعداد کارتان را بفرستید تا قیمت دقیق و پیشنهاد مناسب را بگیرید.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <a
-                href={`tel:${site.phone}`}
-                className="foil-bg inline-flex items-center gap-2 rounded-full px-6 py-3 font-bold text-ink-950 transition hover:opacity-90"
-              >
-                <PhoneIcon className="size-5" />
-                <span dir="ltr">{site.phoneDisplay}</span>
-              </a>
+              {site.phones.map((p) => (
+                <a
+                  key={p.tel}
+                  href={`tel:${p.tel}`}
+                  className="foil-bg inline-flex items-center gap-2 rounded-full px-6 py-3 font-bold text-ink-950 transition hover:opacity-90"
+                >
+                  <PhoneIcon className="size-5" />
+                  <span dir="ltr">{p.display}</span>
+                </a>
+              ))}
               <a
                 href={whatsappHref}
                 target="_blank"

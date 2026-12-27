@@ -20,6 +20,13 @@ export function JsonLd() {
         logo: absoluteUrl('/icon-512.png'),
         image: absoluteUrl('/og.png'),
         telephone: site.phone,
+        contactPoint: site.phones.map((p) => ({
+          '@type': 'ContactPoint',
+          telephone: p.tel,
+          contactType: 'customer service',
+          areaServed: 'IR',
+          availableLanguage: 'fa',
+        })),
         ...(site.email ? { email: site.email } : {}),
         priceRange: site.priceRange,
         address: {

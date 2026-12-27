@@ -182,13 +182,18 @@ export default function Home() {
           <p className="max-w-lg leading-8 text-fg/60">
             طرح، لوگو یا حتی ایده‌تان را بفرستید. مشاوره و استعلام قیمت رایگان است.
           </p>
-          <a
-            href={`tel:${site.phone}`}
-            className="mt-8 inline-block text-4xl font-black tracking-wide text-strong transition hover:text-accent sm:text-5xl"
-            dir="ltr"
-          >
-            {site.phoneDisplay}
-          </a>
+          <p className="mt-8 flex flex-col items-start gap-3">
+            {site.phones.map((p) => (
+              <a
+                key={p.tel}
+                href={`tel:${p.tel}`}
+                className="text-4xl font-black tracking-wide text-strong transition hover:text-accent sm:text-5xl"
+                dir="ltr"
+              >
+                {p.display}
+              </a>
+            ))}
+          </p>
           <address className="mt-10 grid gap-6 not-italic sm:grid-cols-3">
             <div>
               <p className="text-sm text-fg/45">آدرس</p>

@@ -13,6 +13,11 @@ export const site = {
   phone: '+989122895475',
   phoneDisplay: '۰۹۱۲ ۲۸۹ ۵۴۷۵',
   whatsapp: '989122895475',
+  // Every number shown on the site, in display order. The first is the main one.
+  phones: [
+    { tel: '+989122895475', display: '۰۹۱۲ ۲۸۹ ۵۴۷۵' },
+    { tel: '+989339752422', display: '۰۹۳۳ ۹۷۵ ۲۴۲۲' },
+  ],
   // Leave empty to hide the link from the page and the structured data.
   telegram: '',
   instagram: '',
