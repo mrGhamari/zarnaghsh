@@ -15,8 +15,8 @@ export const site = {
   whatsapp: '989122895475',
   // Every number shown on the site, in display order. The first is the main one.
   phones: [
-    { tel: '+989122895475', display: '۰۹۱۲ ۲۸۹ ۵۴۷۵' },
-    { tel: '+989339752422', display: '۰۹۳۳ ۹۷۵ ۲۴۲۲' },
+    { tel: '+989122895475', display: '۰۹۱۲ ۲۸۹ ۵۴۷۵', short: '۰۹۱۲', whatsapp: '989122895475' },
+    { tel: '+989339752422', display: '۰۹۳۳ ۹۷۵ ۲۴۲۲', short: '۰۹۳۳', whatsapp: '989339752422' },
   ],
   // Leave empty to hide the link from the page and the structured data.
   telegram: '',
@@ -36,9 +36,17 @@ export const site = {
   googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? '',
 } as const;
 
-export const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-  'سلام، برای سفارش طلاکوب از سایت زرنقش پیام می‌دهم.'
-)}`;
+const whatsappText = encodeURIComponent('سلام، برای سفارش طلاکوب از سایت زرنقش پیام می‌دهم.');
+const toWhatsappHref = (number: string) => `https://wa.me/${number}?text=${whatsappText}`;
+
+export const whatsappHref = toWhatsappHref(site.whatsapp);
+
+/** One WhatsApp link per number, in the same order as site.phones. */
+export const whatsappLinks = site.phones.map((p) => ({
+  href: toWhatsappHref(p.whatsapp),
+  display: p.display,
+  short: p.short,
+}));
 
 export const mapHref = `https://www.google.com/maps/search/?api=1&query=${site.geo.latitude},${site.geo.longitude}`;
 

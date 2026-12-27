@@ -6,7 +6,7 @@ import { ContactBar } from '@/components/contact-bar';
 import { SiteFooter } from '@/components/site-footer';
 import { faqs, foils, services, steps, works } from '@/lib/content';
 import { guideBySlug } from '@/lib/guides';
-import { asset, mapHref, site, whatsappHref } from '@/lib/site';
+import { asset, mapHref, site, whatsappLinks } from '@/lib/site';
 
 const fa = (n: number) => new Intl.NumberFormat('fa-IR', { minimumIntegerDigits: 2, useGrouping: false }).format(n);
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
@@ -69,14 +69,19 @@ export default function Home() {
                   <PhoneIcon className="size-5" />
                   مشاوره و سفارش
                 </a>
-                <a
-                  href={whatsappHref}
-                  {...external}
-                  className="inline-flex items-center gap-2 font-semibold text-strong underline-offset-8 hover:underline"
-                >
-                  <WhatsAppIcon className="size-5" />
-                  ارسال طرح در واتساپ
-                </a>
+                <div className="flex flex-col items-start gap-3">
+                  {whatsappLinks.map((w) => (
+                    <a
+                      key={w.href}
+                      href={w.href}
+                      {...external}
+                      className="inline-flex items-center gap-2 font-semibold text-strong underline-offset-8 hover:underline"
+                    >
+                      <WhatsAppIcon className="size-5" />
+                      واتساپ <span dir="ltr">{w.display}</span>
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -213,14 +218,16 @@ export default function Home() {
             </div>
             <div>
               <p className="text-sm text-fg/45">پیام</p>
-              <a
-                href={whatsappHref}
-                {...external}
-                className="mt-1.5 inline-flex items-center gap-1.5 text-fg hover:text-accent"
-              >
-                واتساپ
-                <ArrowIcon className="size-4" />
-              </a>
+              <ul className="mt-1.5 space-y-1.5">
+                {whatsappLinks.map((w) => (
+                  <li key={w.href}>
+                    <a href={w.href} {...external} className="inline-flex items-center gap-1.5 text-fg hover:text-accent">
+                      واتساپ <span dir="ltr">{w.display}</span>
+                      <ArrowIcon className="size-4" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </address>
           {socials.length > 0 && (

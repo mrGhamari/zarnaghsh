@@ -5,7 +5,7 @@ import { Header } from '@/components/header';
 import { PhoneIcon, WhatsAppIcon } from '@/components/icons';
 import { SiteFooter } from '@/components/site-footer';
 import { guideBySlug, guides } from '@/lib/guides';
-import { absoluteUrl, asset, site, whatsappHref } from '@/lib/site';
+import { absoluteUrl, asset, site, whatsappLinks } from '@/lib/site';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -162,15 +162,18 @@ export default async function GuidePage({ params }: Props) {
                   <span dir="ltr">{p.display}</span>
                 </a>
               ))}
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-semibold text-strong underline-offset-8 hover:underline"
-              >
-                <WhatsAppIcon className="size-5" />
-                ارسال طرح در واتساپ
-              </a>
+              {whatsappLinks.map((w) => (
+                <a
+                  key={w.href}
+                  href={w.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-semibold text-strong underline-offset-8 hover:underline"
+                >
+                  <WhatsAppIcon className="size-5" />
+                  واتساپ <span dir="ltr">{w.display}</span>
+                </a>
+              ))}
             </div>
           </aside>
 
